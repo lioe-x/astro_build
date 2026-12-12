@@ -1,0 +1,83 @@
+<campus-kitten>
+  <button type="button" aria-label="摸摸橘白猫" title="摸摸我">
+    <svg viewBox="0 0 36 24" shape-rendering="crispEdges" aria-hidden="true">
+      <ellipse cx="18" cy="22" rx="14" ry="1" fill="#536278" opacity=".2"/>
+      <g class="cat" stroke="#553c39" stroke-width="1" fill="#ed984b">
+        <g class="tail">
+          <path d="M10 17H5V15H3V12H2V6H4V5H6V7H7V12H11Z"/>
+          <path fill="#fff5de" stroke="none" d="M3 7H4V6H5V8H6V9H3Z"/>
+          <path d="M3 11H6M5 14H8"/>
+        </g>
+        <g fill="#fff6e8">
+          <path class="near" d="M10 17H14V22H9V20H10ZM21 17H25V22H20V20H21Z"/>
+          <path class="far" d="M14 17H18V22H14ZM25 17H29V22H25Z"/>
+        </g>
+        <g class="body">
+          <path d="M8 18V13H10V11H13V10H25V12H29V19H11V18Z"/>
+          <path stroke="none" fill="#fff6e8" d="M12 17H18V15H24V13H28V19H12Z"/>
+          <path stroke="#b46032" stroke-width="2" d="M14 11V14M18 11V13"/>
+          <g class="head">
+            <path d="M19 14V8H20V3H22V4H23V5H24V6H28V5H29V4H30V3H32V8H33V14H31V16H21V14Z"/>
+            <path stroke="none" fill="#ffb4aa" d="M21 5V8H24ZM31 5V8H28Z"/>
+            <path stroke="none" fill="#fff6e8" d="M20 12H24V10H25V8H27V10H28V12H32V14H30V15.5H22V14H20Z"/>
+            <path class="eyes" stroke-width="2" d="M23 10V12M29 10V12"/>
+            <path class="closed" d="M21 11H24M28 11H31"/>
+            <path stroke="#da7770" d="M25 12H27M20 13H22M30 13H32"/>
+            <path d="M25 14H27"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </button>
+</campus-kitten>
+<script>
+  class CampusKitten extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector("button")!;
+      button.onclick = () => {
+        button.dataset.happy = "true";
+        button.getAnimations({ subtree: true }).forEach(animation => {
+          if (animation instanceof CSSAnimation && animation.animationName.includes("heart")) {
+            animation.currentTime = 0;
+          }
+        });
+      };
+      button.onanimationend = event => {
+        if (event.animationName.includes("heart")) delete button.dataset.happy;
+      };
+    }
+  }
+  if (!customElements.get("campus-kitten")) customElements.define("campus-kitten", CampusKitten);
+</script>
+<style>
+  campus-kitten { display:block; position:relative; height:76px; margin-inline:5%; }
+  button { position:absolute; bottom:0; left:0; width:76px; height:54px; cursor:pointer; border-radius:10px; animation: stroll 32s linear infinite; }
+  svg { width:100%; overflow:visible; animation: face 32s step-end infinite; }
+  .tail { transform-origin:9px 15px; animation: wag 1.4s ease-in-out infinite alternate; }
+  .body { animation: breathe .42s ease-in-out infinite alternate; }
+  .near,.far { animation: step .6s steps(2) infinite alternate; }
+  .far { animation-delay:-.6s; }
+  .cat { transform-origin:18px 22px; animation: nap 32s ease infinite; }
+  .eyes { animation: blink 32s step-end infinite; }
+  .closed { animation: sleep 32s step-end infinite; }
+  button::after { content:"z Z"; position:absolute; top:-15px; left:32%; font:bold 15px monospace; color:var(--muted); animation: sleep 32s step-end infinite; }
+  button:is(:hover,:focus-visible,[data-happy]), button:is(:hover,:focus-visible,[data-happy]) *, button:is(:hover,:focus-visible,[data-happy])::after { animation-play-state:paused; }
+  button[data-happy]::after { content:"♥"; color:#ed557a; left:43%; font-size:22px; animation: heart 1.1s ease-out forwards; animation-play-state:running !important; }
+  button[data-happy] .cat { transform:translateY(-2px) !important; }
+  button[data-happy] .eyes { opacity:1 !important; }
+  button[data-happy] .closed { opacity:0 !important; }
+  @keyframes stroll { 0%,76%,100% {left:0} 38%,50% {left:calc(100% - 76px)} }
+  @keyframes face { 0%,99% {transform:scaleX(1)} 49% {transform:scaleX(-1)} }
+  @keyframes wag { to {transform:rotate(-20deg)} }
+  @keyframes breathe { to {transform:translateY(1px)} }
+  @keyframes step { to {transform:translate(1px,-1px)} }
+  @keyframes nap { 0%,38%,49%,76%,99%,100% {transform:none} 40%,48%,78%,98% {transform:scaleY(.66)} }
+  @keyframes sleep { 0%,49%,99% {opacity:0} 40%,78% {opacity:1} }
+  @keyframes blink { 0%,49%,99% {opacity:1} 40%,78% {opacity:0} }
+  @keyframes heart { from {opacity:1; transform:translateY(6px)} to {opacity:0; transform:translateY(-12px)} }
+  @media (prefers-reduced-motion:reduce) {
+    button, button *, button::after { animation:none; }
+    .closed,button::after {opacity:0}
+    button[data-happy]::after { animation:heart 1s steps(1); transform:none; }
+  }
+</style>

@@ -1,0 +1,10 @@
+dist
+dist-campus
+node_modules
+.astro
+.env*
+docs
+tests
+supabase
+.github
+.vscode

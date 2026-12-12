@@ -1,0 +1,22 @@
+---
+import { photos } from "../../data/campus";
+import { url } from "../../utils/url-utils";
+const { compact = false } = Astro.props;
+---
+<campus-gallery class:list={["campus-gallery", { "campus-gallery-compact": compact }]}>
+  <div class="campus-photo-grid">
+    {(compact ? photos.slice(0, 3) : photos).map((photo) => (
+      <figure class="campus-photo">
+        <button type="button" data-photo={url("/moments/" + photo.id + ".webp")} data-caption={photo.title} aria-label={`放大照片：${photo.title}`}>
+          <img src={url("/moments/" + photo.id + "-thumb.webp")} alt={photo.title} loading="lazy" width="640" height="800" />
+          <span class="photo-glass">{photo.title}<span aria-hidden="true">↗</span></span>
+        </button>
+      </figure>
+    ))}
+  </div>
+  <dialog class="campus-lightbox" aria-label="照片大图">
+    <button type="button" data-close aria-label="关闭大图">关闭 ✕</button>
+    <img alt="" width="1200" height="900" />
+    <p></p>
+  </dialog>
+</campus-gallery>

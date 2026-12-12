@@ -1,0 +1,26 @@
+---
+import type { GetStaticPaths } from "astro";
+import Pagination from "../components/control/Pagination.astro";
+import PostPage from "../components/PostPage.astro";
+import CampusKitten from "../components/campus/CampusKitten.astro";
+import CampusHome from "../components/campus/CampusHome.astro";
+import { PAGE_SIZE } from "../constants/constants";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { getSortedPosts } from "../utils/content-utils";
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const allBlogPosts = await getSortedPosts();
+	return paginate(allBlogPosts, { pageSize: PAGE_SIZE, props: { allBlogPosts } });
+}) satisfies GetStaticPaths;
+// https://github.com/withastro/astro/issues/6507#issuecomment-1489916992
+
+const { page, allBlogPosts } = Astro.props;
+
+const len = page.data.length;
+---
+
+<MainGridLayout>
+    {page.currentPage === 1 ? <CampusHome posts={allBlogPosts} /> : <PostPage page={page} />}
+    {page.lastPage > 1 && <Pagination class="journal-pagination mx-auto onload-animation" page={page} style={`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`}></Pagination>}
+    {page.currentPage === 1 && <CampusKitten />}
+</MainGridLayout>

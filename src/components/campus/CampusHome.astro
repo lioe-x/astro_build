@@ -1,0 +1,80 @@
+---
+import { Icon } from "astro-icon/components";
+import type { CollectionEntry } from "astro:content";
+import { sections, socialLinks } from "../../data/campus";
+import { url, getPostUrlBySlug } from "../../utils/url-utils";
+import PhotoGallery from "./PhotoGallery.astro";
+
+
+import { PAGE_SIZE } from "../../constants/constants";
+const { posts } = Astro.props as { posts: CollectionEntry<"posts">[] };
+const labels: Record<string, string> = { food: "美食", life: "生活", work: "作品", study: "专业" };
+const dateOf = (date: Date) => date.toISOString().slice(0, 10);
+---
+<div class="campus-shell journal-home">
+  <campus-filter id="campus-journal">
+    <section class="home-welcome">
+      <div>
+        <h1>把校园过成<br />值得记录的日常。</h1>
+        <p>从一行代码，到一顿热饭。</p>
+        <a href="#journal-panel">翻开手记</a>
+        <a href={url("/portfolio/")}>作品集 ↗</a>
+      </div>
+      <a class="postcard-print" href={url("/moments/")} aria-label="打开生活相册">
+        <img src={url("/images/campus-cat.webp")} alt="坐在车座上的橘白猫" width="2048" height="1152" fetchpriority="high" />
+        <span>给忙碌的日子，留一点空白。</span>
+        <div class="paw-trail" aria-hidden="true">
+          {[0, 1, 2].map(() => <Icon name="fa6-solid:paw" />)}
+        </div>
+        <small>保持好奇<br />慢慢生长</small>
+      </a>
+    </section>
+    <nav class="home-socials" aria-label="社交平台">
+      {socialLinks.map(({ name, icon, color, href }) => (
+        <a class:list={["home-social", "social-" + color]} href={href}
+          target="_blank" rel="noopener noreferrer" aria-label={name + "（在新标签页打开）"}>
+          <Icon name={icon} aria-hidden="true" />
+          {name}
+          <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </nav>
+    <section id="journal-panel" class="home-journal" aria-labelledby="entries-title">
+      <header class="home-bar">
+        <h2 id="entries-title"><Icon name="fa6-solid:pen-nib" />最新手记</h2>
+      </header>
+      <div class="journal-switch" role="group" aria-label="筛选手记">
+        <button type="button" data-filter="全部" aria-pressed="true" aria-controls="home-entries">最新</button>
+        {sections.map(({ name, color }) => (
+          <button type="button" data-filter={name} aria-pressed="false" aria-controls="home-entries">
+            {labels[color] ?? name}
+          </button>
+        ))}
+      </div>
+      <p class="campus-sr" role="status" data-filter-status></p>
+      <ul id="home-entries">
+        {posts.map(({slug, data}, index) => (
+          <li data-category={data.category} data-extra={index >= PAGE_SIZE ? "true" : undefined} hidden={index >= PAGE_SIZE}>
+            <a href={getPostUrlBySlug(slug)}>
+              <span>{data.title}</span>
+              <time datetime={dateOf(data.published)}>{dateOf(data.published).replaceAll("-", ".")}</time>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="campus-empty" data-filter-empty hidden>本页暂无这类手记</p>
+      <a class="journal-more" href={url("/archive/")}>查看更多</a>
+    </section>
+  </campus-filter>
+  <section aria-labelledby="photos-title">
+    <header class="home-bar">
+      <h2 id="photos-title"><Icon name="fa6-solid:camera" />生活相册</h2>
+      <a href={url("/moments/")}>查看相册 ↗</a>
+    </header>
+    <PhotoGallery compact />
+  </section>
+  <a class="home-bar home-guest" href={url("/guestbook/")}>
+    <span><Icon name="fa6-regular:comment" />留言板</span>
+    <span aria-hidden="true">↗</span>
+  </a>
+</div>

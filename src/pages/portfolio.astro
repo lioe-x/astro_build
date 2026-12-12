@@ -1,0 +1,21 @@
+---
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { url } from "../utils/url-utils";
+---
+<MainGridLayout title="个人作品集" description="记录从想法到作品的过程。">
+  <div class="campus-shell"><header class="campus-page-heading"><p>边学边做，慢慢积累</p><h1>让想法，有一个形状。</h1><p>不只展示最后的结果，也记下解决问题的过程。</p></header>
+    <article class="campus-panel campus-project">
+      <a class="project-cover" href={url("/posts/blog-project/")}>
+        <img src={url("/images/astro-guide.webp")} width="1280" height="714" alt="从零搭建 Astro 博客：1 小时完成部署指南" />
+      </a>
+      <div class="campus-project-copy">
+        <span class="campus-badge">项目手记</span>
+        <h2>从零搭建 Astro 博客：1 小时完成部署指南</h2>
+        <p>从创建项目、编写第一篇文章，到配置标签、RSS 和站点地图，最后用 Vercel 或 Netlify 上线博客。</p>
+        <div class="campus-chips"><span>Astro</span><span>Vercel</span><span>Netlify</span></div>
+        <a class="campus-button" href={url("/posts/blog-project/")}>查看项目手记</a>
+      </div>
+    </article>
+    <section class="campus-panel"><div class="campus-section-heading"><div><h2>下一页，留给新的作品</h2><p>下面是未来可记录的方向，尚未作为已完成项目展示。</p></div></div><div class="campus-future-grid"><div><h3>编程练习</h3><p>从一个小工具开始，记录需求、实现思路和运行结果。</p></div><div><h3>网络与安全实验</h3><p>在授权的实验环境中实践，把原理、步骤和复盘整理成笔记。</p></div></div></section>
+  </div>
+</MainGridLayout>
