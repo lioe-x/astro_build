@@ -25,7 +25,7 @@
 ## GitHub 持续部署
 
 1. 在新 Supabase 项目 SQL Editor 执行 supabase/migrations/202612120001_guestbook.sql 一次。表默认不允许浏览器直接访问。
-2. 在 Vercel 导入 czqlmyy/html-astro，目录选择根目录，框架 Astro，生产分支 main。保留根目录 api 函数，不能仅上传 dist。
+2. 在 Vercel 导入 lioe-x/astro_build，目录选择根目录，框架 Astro，生产分支 main。保留根目录 api 函数，不能仅上传 dist。
 3. 在 Vercel 的 Production 环境填写 SUPABASE_URL、SUPABASE_SECRET_KEY 和 GUESTBOOK_SALT。第二项使用服务端 secret key，第三项用独立高强度随机值。不要加 PUBLIC_ 前缀或提交真实密钥。可用 SITE_URL 指定完整正式网址，默认读取 Vercel 生产域名。预览环境应使用独立测试库。
 4. 部署后检查 /api/notes?board=guestbook 返回 JSON。发布测试留言，在 Supabase Table Editor 的 campus_notes 表将 approved 改为 true，填写 reply 即可回复。删除记录会级联删除点赞。用另一台设备确认公开内容。未审核留言不展示。
 5. 以后推送 main 触发已关联的 Vercel 部署。数据库迁移需单独执行。GitHub Pages 单独托管静态文件无法运行此接口。
