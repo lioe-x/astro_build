@@ -2,7 +2,7 @@
 title: 从零搭建 Astro 博客：1 小时完成部署指南
 published: 2026-12-11
 description: 从创建项目、编写第一篇文章，到配置标签、RSS 和站点地图，最后用 Vercel 或 Netlify 上线博客。
-image: "/images/astro-guide.webp"
+image: "/images/posts/astro-guide.webp"
 tags: [前端开发, 博客搭建, Astro]
 category: 个人作品集
 draft: false

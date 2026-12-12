@@ -14,6 +14,8 @@
 
 ## 目录
 
+日常修改见 [网站维护目录](docs/maintenance.md)。
+
 - src/content/posts 存放文章，src/content/spec 存放关于页
 - src/data/campus.ts 配置社媒和相册，public 存放公开图片
 - src/components/campus 和 src/styles 存放页面组件与样式

@@ -35,6 +35,3 @@ yarn.lock
 dist-*/
 supabase/.temp/
 .vscode/
-docs/template/
-.github/
-docs/campus-blog-design.md

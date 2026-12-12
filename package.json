@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
+    "test": "node --test tests/notes.test.mjs",
+    "check:assets": "node scripts/check-assets.mjs",
     "check": "astro check",
     "build": "astro build",
     "preview": "astro preview",
@@ -41,7 +43,6 @@
     "markdown-it": "^14.1.0",
     "mdast-util-to-string": "^4.0.0",
     "overlayscrollbars": "^2.12.0",
-    "pagefind": "^1.4.0",
     "photoswipe": "^5.4.4",
     "reading-time": "^1.5.0",
     "rehype-autolink-headings": "^7.1.0",
