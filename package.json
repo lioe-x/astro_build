@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "test": "node --test tests/notes.test.mjs",
+    "test": "pnpm build && pnpm check:assets && node scripts/check-comments.mjs",
     "check:assets": "node scripts/check-assets.mjs",
     "check": "astro check",
     "build": "astro build",

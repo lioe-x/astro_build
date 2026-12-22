@@ -1,18 +1,25 @@
 ---
-const online = import.meta.env.PROD || import.meta.env.PUBLIC_NOTES_MODE === "online";
 interface Props { storageKey: string; title?: string; }
-const { storageKey, title = "留下一点想法" } = Astro.props;
+const { storageKey, title = "文章评论" } = Astro.props;
+const repo = import.meta.env.PUBLIC_GISCUS_REPO?.trim();
+const repoId = import.meta.env.PUBLIC_GISCUS_REPO_ID?.trim();
+const category = import.meta.env.PUBLIC_GISCUS_CATEGORY?.trim();
+const categoryId = import.meta.env.PUBLIC_GISCUS_CATEGORY_ID?.trim();
+const configured = repo && repoId && category && categoryId;
 ---
-<visitor-notes data-online={online ? "true" : undefined} class="campus-notes campus-panel" data-storage-key={storageKey}>
-  <div class="campus-section-heading"><div><h2>{title}</h2><p>关于文章的想法，或是一句简单的问候。</p></div><span class="campus-badge">{online ? "审核后公开" : "本机体验"}</span></div>
-  <p class="campus-notice">{online ? "昵称和留言审核后将公开，请勿填写联系方式等隐私信息。系统使用网络地址摘要限制重复提交和点赞。" : "留言仅保存在当前浏览器，不会发送给博主，其他访客也看不到。清除浏览器数据后会丢失。"}</p>
-  <form onsubmit="return false">
-    <label>怎么称呼你<input name="nickname" type="text" maxlength="24" required placeholder="留下一个昵称" autocomplete="nickname" /></label>
-    <label>想说的话<textarea name="message" rows="4" maxlength="500" required placeholder="分享一个想法，或者打个招呼吧。"></textarea></label>
-    <div class="campus-form-bottom"><span data-count>0 / 500</span><button class="campus-button" type="submit" disabled={online}>{online ? "提交留言" : "保存到本机"}</button></div>
-  </form>
-  <p class="campus-status" role="status" aria-live="polite"></p>
-  <ul class="campus-message-list" aria-label="留言列表"></ul>
-  <p class="campus-empty" hidden={online}>还没有留言，欢迎写下第一句问候。</p>
-  {online && <button type="button" class="campus-button" data-more hidden>加载更多</button>}
+<visitor-notes class="campus-notes campus-panel" data-storage-key={storageKey}
+  data-repo={repo} data-repo-id={repoId} data-category={category} data-category-id={categoryId}>
+  <div class="campus-section-heading">
+    <div><h2>{title}</h2>{configured && <p>登录 GitHub 后即可留言、回复和点赞。</p>}</div>
+    <span class="campus-badge">Giscus</span>
+  </div>
+  {configured && <div class="giscus"></div>}
+  <p role="status" class="campus-status">
+    {configured ? "正在加载讨论…" : "评论区暂未开放。"}
+  </p>
+  {configured && <a class="campus-details" href={"https://github.com/" + repo + "/discussions"} target="_blank" rel="noopener noreferrer">在 GitHub 查看讨论 ↗</a>}
+  <details hidden class="campus-details">
+    <summary>以前保存在此浏览器的留言（仅自己可见）</summary>
+    <ul class="campus-message-list"></ul>
+  </details>
 </visitor-notes>

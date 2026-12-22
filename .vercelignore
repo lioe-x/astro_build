@@ -5,6 +5,5 @@ node_modules
 .env*
 docs
 tests
-supabase
 .github
 .vscode

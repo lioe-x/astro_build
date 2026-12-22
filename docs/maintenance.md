@@ -12,7 +12,7 @@
 | 文章封面 | public/images/posts/ |
 | 相册图片 | public/images/gallery/ |
 | 搜索数据生成 | src/pages/search.json.ts |
-| 留言接口及数据库 | api/notes.js、supabase/migrations/ |
+| GitHub 讨论 | src/components/campus/VisitorNotes.astro、src/scripts/giscus.ts |
 
 ## 添加内容
 
@@ -22,6 +22,6 @@
 
 ## 发布前
 
-执行 pnpm test、pnpm build、pnpm check:assets。检查脚本会核对构建页面中的本地图片引用。数据库配置见根目录 README.md。
+执行 pnpm test。检查脚本会核对构建页面中的本地图片引用。Giscus 配置见根目录 README.md。
 
 node_modules、.astro 和 dist 分别为依赖、缓存、生成站点。它们由工具管理，不手工编辑，不提交。开发环境的个人配置放在 .env.development.local。只提交 .env.example。

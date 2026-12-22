@@ -1,5 +1,4 @@
-import { connectNotes } from "../lib/notes";
-type Note = { id: string; name: string; text: string; date: string };
+import { VisitorNotes } from "./giscus";
 
 class CampusFilter extends HTMLElement {
   private initialized = false;
@@ -28,73 +27,6 @@ class CampusFilter extends HTMLElement {
       this.querySelector<HTMLElement>("[data-filter-empty]")!.hidden = visible > 0;
       this.querySelector("[data-filter-status]")!.textContent = `${category}，共 ${visible} 篇手记`;
     });
-  }
-}
-
-class VisitorNotes extends HTMLElement {
-  private notes: Note[] = [];
-  private key = "";
-  private initialized = false;
-  connectedCallback() {
-    if (this.initialized) return;
-    this.initialized = true;
-    if (this.hasAttribute("data-online")) { connectNotes(this); return; }
-    this.key = `campus-notes-v1:${this.dataset.storageKey}`;
-    try {
-      const saved: unknown = JSON.parse(localStorage.getItem(this.key) || "[]");
-      if (Array.isArray(saved)) this.notes = saved.filter((note): note is Note => !!note && typeof note.id === "string" && typeof note.name === "string" && typeof note.text === "string" && typeof note.date === "string").slice(0, 50);
-    } catch { this.status("本机记录暂时无法读取，你仍可试着保存新留言。"); }
-    this.render();
-    const form = this.querySelector("form")!;
-    const text = form.elements.namedItem("message") as HTMLTextAreaElement;
-    text.addEventListener("input", () => { this.querySelector("[data-count]")!.textContent = `${text.value.length} / 500`; });
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const name = (form.elements.namedItem("nickname") as HTMLInputElement).value.trim();
-      const message = text.value.trim();
-      if (!name || !message) { this.status("请填写昵称和留言内容，空格不算内容哦。"); return; }
-      if (name.length > 24 || message.length > 500) { this.status("昵称最多 24 字，留言最多 500 字。"); return; }
-      if (this.notes.length >= 50) { this.status("本机已保存 50 条留言，请先删除一些旧记录。"); return; }
-      const next = [{ id: crypto.randomUUID(), name, text: message, date: new Date().toISOString() }, ...this.notes];
-      if (this.save(next)) {
-        form.reset();
-        this.querySelector("[data-count]")!.textContent = "0 / 500";
-        this.status("已保存在当前浏览器。博主及其他访客不会收到这条留言。");
-      }
-    });
-    this.querySelector("ul")!.addEventListener("click", (event) => {
-      const button = (event.target as Element).closest<HTMLButtonElement>("button[data-remove]");
-      if (button && this.save(this.notes.filter((note) => note.id !== button.dataset.remove))) {
-        this.status("已删除这条本机留言。");
-        (this.querySelector("[name=nickname]") as HTMLInputElement)?.focus();
-      }
-    });
-  }
-  private status(message: string) { this.querySelector("[role=status]")!.textContent = message; }
-  private save(notes: Note[]) {
-    try { localStorage.setItem(this.key, JSON.stringify(notes)); }
-    catch { this.status("浏览器未允许保存，内容还在输入框中。请允许网站存储后再试。"); return false; }
-    this.notes = notes;
-    this.render();
-    return true;
-  }
-  private render() {
-    const list = this.querySelector("ul")!;
-    list.replaceChildren();
-    for (const note of this.notes) {
-      const li = document.createElement("li");
-      const heading = document.createElement("div");
-      const name = document.createElement("strong"); name.textContent = note.name;
-      const time = document.createElement("time"); time.dateTime = note.date;
-      const date = new Date(note.date);
-      time.textContent = Number.isNaN(date.getTime()) ? "本机留言" : date.toLocaleString("zh-CN", { month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" });
-      heading.append(name, time);
-      const content = document.createElement("p"); content.textContent = note.text;
-      const remove = document.createElement("button"); remove.type = "button"; remove.dataset.remove = note.id; remove.textContent = "删除本机留言";
-      li.append(heading, content, remove);
-      list.append(li);
-    }
-    this.querySelector<HTMLElement>(".campus-empty")!.hidden = this.notes.length > 0;
   }
 }
 
